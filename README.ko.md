@@ -17,7 +17,7 @@
 npx --allow-git=root github:wonseokjung/reversebusiness
 ```
 
-**한 줄이면 `reversebusiness` 스킬이 설치되고, 원하시면 확인을 거쳐 공식 [REA](https://github.com/morluto/rea) 도 함께 연결됩니다.** 의존성 0개, Node 18 이상 (`macOS · Windows · Linux` 지원, REA 정밀 모드는 Node `22.19+`, `24.11+`, `26+`).
+**한 줄이면 `reversebusiness` 스킬이 설치되고, 원하시면 확인을 거쳐 공식 [REA](https://github.com/morluto/rea) 도 함께 연결됩니다.** 의존성 0개, Node 18 이상과 [Git](https://git-scm.com)이 필요합니다 (`macOS · Windows · Linux` 지원, REA 정밀 모드는 Node `22.19+`, `24.11+`, `26+`).
 
 <p align="center">
   <img src="skill/reversebusiness/assets/mascot/greet.gif" width="68" alt="포도청 다모 사업 분석가 · 인사">&nbsp;

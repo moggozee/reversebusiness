@@ -17,7 +17,7 @@
 npx --allow-git=root github:wonseokjung/reversebusiness
 ```
 
-**One command installs the `reversebusiness` skill (and optionally [REA](https://github.com/morluto/rea) after you confirm).** Zero npm dependencies, Node 18+ (`macOS · Windows · Linux`; REA requires `Node 22.19+`, `24.11+`, or `26+`).
+**One command installs the `reversebusiness` skill (and optionally [REA](https://github.com/morluto/rea) after you confirm).** Zero npm dependencies, needs Node 18+ and [Git](https://git-scm.com) (`macOS · Windows · Linux`; REA requires `Node 22.19+`, `24.11+`, or `26+`).
 
 <p align="center">
   <img src="skill/reversebusiness/assets/mascot/greet.gif" width="68" alt="Joseon Damo Investigator · Greet">&nbsp;
