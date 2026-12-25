@@ -123,7 +123,7 @@ export function runRea(runner, args, { timeoutMs = 60000, cwd, env = process.env
     let child;
     try { const w = winArgs(runner.cmd, [...runner.pre, ...args]); child = spawn(runner.cmd, w.args, { ...w.opts, cwd, env, stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { resolve({ code: -1, stdout: '', stderr: String(e && e.message), timedOut: false }); return; }
     const finish = (code) => { if (done) return; done = true; clearTimeout(timer); resolve({ code, stdout: out.toString('utf8'), stderr: err.slice(-2000), timedOut }); };
-    const timer = setTimeout(() => { timedOut = true; try { child.kill('SIGKILL'); } catch { /* 이미 끝남 */ } }, timeoutMs);
+    const timer = setTimeout(() => { timedOut = true; try { if (runner.cmd === 'cmd.exe') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }); child.kill('SIGKILL'); } catch { /* 이미 끝남 */ } }, timeoutMs);
     child.stdout.on('data', (d) => { if (out.length < maxBytes) out = Buffer.concat([out, d]); });
     child.stderr.on('data', (d) => { err += d; if (err.length > 20000) err = err.slice(-10000); });
     child.on('error', (e) => { err += String(e && e.message); finish(-1); });
